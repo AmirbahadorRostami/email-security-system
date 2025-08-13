@@ -1,0 +1,70 @@
+micronaut:
+  application:
+    name: threat-analysis-service
+  server:
+    port: 8081
+
+mongodb:
+  uri: ${MONGODB_URI:mongodb://localhost:27017/threat_analysis}
+
+kafka:
+  bootstrap:
+    servers: ${KAFKA_SERVERS:localhost:9092}
+  producers:
+    default:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: io.micronaut.kafka.serialization.JsonObjectSerializer
+  consumers:
+    default:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: io.micronaut.kafka.serialization.JsonObjectDeserializer
+      group-id: threat-analysis-group
+
+endpoints:
+  health:
+    enabled: true
+    sensitive: false
+  info:
+    enabled: true
+    sensitive: false
+  metrics:
+    enabled: true
+    sensitive: false
+
+logging:
+  level:
+    com.example.threatanalysisservice: INFO
+    io.micronaut.kafka: INFO
+    org.mongodb: WARN
+
+security:
+  authentication: bearer
+  token:
+    jwt:
+      signatures:
+        secret:
+          generator:
+            secret: ${JWT_SECRET:pleaseChangeThisSecretForProductionUsage}
+
+threat-detection:
+  phishing:
+    enabled: true
+    threshold: 0.7
+    keywords: ["urgent", "verify", "suspend", "click", "confirm", "bank"]
+  malware:
+    enabled: true
+    threshold: 0.8
+    scan-attachments: true
+  spam:
+    enabled: true
+    threshold: 0.6
+    blacklist-domains: ["spam.com", "fake.org"]
+  
+ml-models:
+  enabled: false
+  model-path: ${ML_MODEL_PATH:/opt/models}
+  
+circuit-breaker:
+  enabled: true
+  failure-threshold: 5
+  recovery-timeout: 30s

@@ -1,0 +1,6 @@
+applicationType: default
+defaultPackage: com.security.incidentmanagmentservice
+testFramework: junit
+sourceLanguage: java
+buildTool: gradle
+features: [app-name, data, data-jpa, gradle, graphql, http-client-test, java, java-application, jdbc-hikari, junit, kafka, kafka-streams, logback, micronaut-aot, micronaut-build, micronaut-http-validation, netty-server, postgres, properties, readme, serialization-jackson, shade, spring, spring-data-jpa, static-resources, test-resources]
