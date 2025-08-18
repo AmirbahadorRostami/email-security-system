@@ -1,4 +1,4 @@
-package main.java.com.security.incidentmanagmentservice.entity;
+package com.security.incidentmanagmentservice.entity;
 
 import jakarta.persistence.*;
 import java.util.UUID;

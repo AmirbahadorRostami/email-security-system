@@ -3,10 +3,9 @@ package com.example.threatanalysisservice.service;
 import jakarta.inject.Singleton;
 import jakarta.inject.Inject;
 import java.time.Instant;
-import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Stream;
-import com.email.ingestion.event.ScanRequestEvent;
+import com.example.threatanalysisservice.record.ScanRequestEvent;
 import com.example.threatanalysisservice.model.ThreatAnalysisResult;
 
 @Singleton

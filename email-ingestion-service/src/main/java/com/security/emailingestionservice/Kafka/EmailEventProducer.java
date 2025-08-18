@@ -1,4 +1,4 @@
-package com.security.emailingestionservice.Kafka;
+package com.security.emailingestionservice.kafka;
 
 import com.security.emailingestionservice.record.EmailReceviedEvent;
 import com.security.emailingestionservice.record.ScanRequestEvent;

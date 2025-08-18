@@ -1,7 +1,7 @@
 package com.example.threatanalysisservice.service;
 
 import jakarta.inject.Singleton;
-import com.email.ingestion.event.ScanRequestEvent;
+import com.example.threatanalysisservice.record.ScanRequestEvent;
 
 public interface ThreatDetectors {
     Double detectPhishing(ScanRequestEvent event);

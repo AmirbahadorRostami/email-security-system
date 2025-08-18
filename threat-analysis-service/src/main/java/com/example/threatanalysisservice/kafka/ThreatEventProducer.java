@@ -1,7 +1,7 @@
 package com.example.threatanalysisservice.kafka;
 
-import io.micronaut.kafka.annotation.KafkaClient;
-import io.micronaut.kafka.annotation.Topic;
+import io.micronaut.configuration.kafka.annotation.KafkaClient;
+import io.micronaut.configuration.kafka.annotation.Topic;
 import com.example.threatanalysisservice.model.ThreatAnalysisResult;
 
 @KafkaClient

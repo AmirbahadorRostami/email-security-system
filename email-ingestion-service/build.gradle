@@ -25,11 +25,13 @@ dependencies {
     implementation("io.micronaut.serde:micronaut-serde-jackson")
     implementation("io.micronaut.sql:micronaut-jdbc-hikari")
     implementation("io.micronaut:micronaut-management")
+    implementation("io.micronaut.validation:micronaut-validation")
     implementation("io.micronaut.micrometer:micronaut-micrometer-core")
     implementation("io.micronaut.micrometer:micronaut-micrometer-registry-prometheus")
     compileOnly("io.micronaut:micronaut-http-client")
     runtimeOnly("ch.qos.logback:logback-classic")
     runtimeOnly("org.postgresql:postgresql")
+    runtimeOnly("org.yaml:snakeyaml")
     testImplementation("io.micronaut:micronaut-http-client")
     aotPlugins platform("io.micronaut.platform:micronaut-platform:4.9.2")
     aotPlugins("io.micronaut.security:micronaut-security-aot")
@@ -62,13 +64,12 @@ micronaut {
         // Check https://micronaut-projects.github.io/micronaut-aot/latest/guide/ for more details
         optimizeServiceLoading = false
         convertYamlToJava = false
-        precomputeOperations = true
-        cacheEnvironment = true
-        optimizeClassLoading = true
-        deduceEnvironment = true
-        optimizeNetty = true
-        replaceLogbackXml = true
-        configurationProperties.put("micronaut.security.jwks.enabled","false")
+        precomputeOperations = false
+        cacheEnvironment = false
+        optimizeClassLoading = false
+        deduceEnvironment = false
+        optimizeNetty = false
+        replaceLogbackXml = false
     }
 }
 

@@ -1,9 +1,9 @@
 package com.security.emailingestionservice.controller;
 
-import com.security.emailingestionservice.Kafka.EmailEventProducer;
 import com.security.emailingestionservice.service.EmailService;
 import com.security.emailingestionservice.dto.EmailRequest;
 import com.security.emailingestionservice.dto.EmailResponse;
+import com.security.emailingestionservice.kafka.EmailEventProducer;
 import com.security.emailingestionservice.record.EmailReceviedEvent;
 import com.security.emailingestionservice.record.ScanRequestEvent;
 

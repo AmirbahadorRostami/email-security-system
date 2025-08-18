@@ -1,14 +1,13 @@
-package main.java.com.example.threatanalysisservice.kafka;
+package com.example.threatanalysisservice.kafka;
 
-
-import io.micronaut.kafka.annotation.KafkaListener;
-import io.micronaut.kafka.annotation.KafkaKey;
-import io.micronaut.kafka.annotation.Topic;
+import io.micronaut.configuration.kafka.annotation.KafkaListener;
+import io.micronaut.configuration.kafka.annotation.KafkaKey;
+import io.micronaut.configuration.kafka.annotation.Topic;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 import com.example.threatanalysisservice.service.ThreatAnalyzer;
 import com.example.threatanalysisservice.model.ThreatAnalysisResult;
-import com.email.ingestion.event.ScanRequestEvent;
+import com.example.threatanalysisservice.record.ScanRequestEvent;
 
 @Singleton
 @KafkaListener(groupId = "threat-analysis-group")
